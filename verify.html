@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Certificate Verification</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body {
+    font-family: Arial;
+    text-align: center;
+    background: #f1f2f6;
+    padding: 20px;
+}
+
+.box {
+    background: white;
+    padding: 20px;
+    margin: auto;
+    width: 90%;
+    max-width: 400px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px gray;
+}
+
+input {
+    padding: 10px;
+    width: 90%;
+    margin: 10px;
+}
+
+button {
+    padding: 10px 20px;
+    background: #0a3d62;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+
+.valid {
+    color: green;
+}
+
+.invalid {
+    color: red;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+<h2>Divya Digital Bharat Prime</h2>
+<h3>Certificate Verification</h3>
+
+<input type="text" id="certId" placeholder="Enter Certificate ID">
+<br>
+<button onclick="verify()">Verify</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+
+// Student Data (आप यहाँ students add करेंगे)
+let data = {
+"DDBP001": {
+    name: "Rahul Kumar",
+    course: "CCC",
+    year: "2026"
+},
+"DDBP002": {
+    name: "Amit Kumar",
+    course: "ADCA",
+    year: "2026"
+}
+};
+
+// Manual verify button
+function verify() {
+    let id = document.getElementById("certId").value.toUpperCase();
+
+    if(data[id]){
+        document.getElementById("result").innerHTML =
+        "<h3 class='valid'>Valid Certificate ✅</h3>" +
+        "Name: " + data[id].name + "<br>" +
+        "Course: " + data[id].course + "<br>" +
+        "Year: " + data[id].year;
+    } else {
+        document.getElementById("result").innerHTML =
+        "<h3 class='invalid'>Invalid Certificate ❌</h3>";
+    }
+}
+
+// QR scan auto verify
+function getParam() {
+    let url = new URL(window.location.href);
+    return url.searchParams.get("cert");
+}
+
+let certId = getParam();
+if(certId){
+    document.getElementById("certId").value = certId;
+    verify();
+}
+
+</script>
+
+</body>
+</html>
